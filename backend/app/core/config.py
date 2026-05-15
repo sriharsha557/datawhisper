@@ -51,9 +51,9 @@ class Settings(BaseSettings):
     GROQ_MODEL: str = "llama-3.1-8b-instant"  # Updated to current supported model
     GROQ_MAX_TOKENS: int = 4096
     GROQ_TEMPERATURE: float = 0.1
-    GROQ_TIMEOUT: int = 60  # Increased from 30 to 60 seconds for metadata enhancement
+    GROQ_TIMEOUT: int = 120  # Increased from 60 to 120 seconds for better reliability
     GROQ_MAX_RETRIES: int = 3
-    GROQ_RETRY_DELAY: float = 1.0
+    GROQ_RETRY_DELAY: float = 2.0  # Increased from 1.0 to 2.0 seconds
     
     # Frontend/Supabase settings (ignored by backend)
     NEXT_PUBLIC_SUPABASE_URL: Optional[str] = None
