@@ -1,0 +1,37 @@
+# Core FastAPI dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+
+# Database and data processing
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+duckdb==0.9.2
+pandas==2.1.4
+polars==0.20.2
+
+# Data validation and serialization
+pydantic==2.5.2
+pydantic-settings==2.1.0
+
+# Security and authentication
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+cryptography>=41.0.0
+
+# File handling
+openpyxl==3.1.2
+xlrd==2.0.1
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+hypothesis==6.92.1
+httpx==0.25.2
+
+# LLM Integration
+groq==0.4.1
+
+# Development
+python-dotenv==1.0.0

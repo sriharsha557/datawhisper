@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=duckdb:///data/analytics.db
+      - DUCKDB_PATH=/data/analytics.db
+    volumes:
+      - ./backend:/app
+      - analytics_data:/data
+    depends_on:
+      - duckdb
+    networks:
+      - analytics_network
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - analytics_network
+
+  duckdb:
+    image: alpine:latest
+    command: tail -f /dev/null
+    volumes:
+      - analytics_data:/data
+    networks:
+      - analytics_network
+
+volumes:
+  analytics_data:
+
+networks:
+  analytics_network:
+    driver: bridge
